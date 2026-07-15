@@ -1,0 +1,143 @@
+{
+  "nav": {
+    "servers": "Serwery",
+    "apps": "Aplikacje",
+    "tasks": "Zadania",
+    "lightTheme": "Jasny motyw",
+    "darkTheme": "Ciemny motyw",
+    "language": "Język"
+  },
+  "home": {
+    "servers": "Serwery",
+    "apps": "Aplikacje",
+    "tasks": "Zadania"
+  },
+  "common": {
+    "name": "Nazwa",
+    "description": "Opis",
+    "server": "Serwer",
+    "application": "Aplikacja",
+    "serverId": "ID serwera",
+    "applicationId": "ID aplikacji",
+    "ipAddress": "Adres IP",
+    "capacity": "Pojemność",
+    "created": "Utworzono",
+    "updated": "Zaktualizowano",
+    "tasks": "Zadania",
+    "applications": "Aplikacje",
+    "delete": "Usuń",
+    "update": "Aktualizuj",
+    "sendUpdate": "Zapisz zmiany",
+    "updateTask": "Zaktualizuj zadanie",
+    "add": "Dodaj",
+    "addTask": "Dodaj zadanie",
+    "addServer": "Dodaj serwer",
+    "addApp": "Dodaj aplikację",
+    "search": "Szukaj",
+    "filter": "Filtruj",
+    "ByDate": "Czas",
+    "from": "Od",
+    "to": "Do",
+    "selectServer": "Wybierz serwer",
+    "selectApplication": "Wybierz aplikację",
+    "selectRange": "Wybierz zakres",
+    "searchByNameOrId": "Szukaj po nazwie/ID",
+    "showArchived": "Pokaż zarchiwizowane",
+    "showActive": "Pokaż aktywne",
+    "id": "ID",
+    "filterByServer": "Filtruj po serwerach",
+    "filterByApp": "Filtruj po aplikacjach",
+    "confirmDeleteTitle": "Potwierdź usunięcie",
+    "confirmDeleteServerText": "Czy na pewno chcesz zarchiwizować ten serwer? Tej operacji nie można cofnąć.",
+    "confirmDeleteAppText": "Czy na pewno chcesz zarchiwizować tę aplikację? Tej operacji nie można cofnąć.",
+    "confirmDeleteTaskText": "Czy na pewno chcesz zarchiwizować to zadanie? Tej operacji nie można cofnąć.",
+    "cancel": "Anuluj"
+  },
+  "entities": {
+    "server": "serwer",
+    "application": "aplikację",
+    "task": "zadanie"
+  },
+  "validation": {
+    "required": "To pole jest wymagane",
+    "maxLength": "Maksymalna długość to {max} znaków",
+    "minLength": "Minimalna długość to {min} znaków",
+    "positiveNumber": "Wartość musi być większa od 0",
+    "invalidIp": "Podaj poprawny adres IP (np. 192.168.0.1)",
+    "invalidDate": "Podaj poprawną datę",
+    "serverRequiredIfNoApp": "Serwer jest wymagany, jeśli nie wybrano aplikacji"
+  },
+  "errors": {
+    "notFoundTitle": "Nie znaleziono",
+    "serverNotFound": "Ten serwer nie istnieje lub został usunięty.",
+    "appNotFound": "Ta aplikacja nie istnieje lub została usunięta.",
+    "taskNotFound": "To zadanie nie istnieje lub zostało usunięte.",
+    "backToList": "Powrót do listy"
+  },
+  "messages": {
+    "loadFailed": "Nie udało się wczytać: {entity}",
+    "created": "Utworzono: {entity}",
+    "updated": "Zaktualizowano: {entity}",
+    "addFailed": "Nie udało się dodać: {entity}",
+    "updateFailed": "Nie udało się zapisać zmian",
+    "archiveFailed": "Nie udało się zarchiwizować",
+    "archived": "Zarchiwizowano: {entity}",
+    "switchedToArchived": "Wyświetlane są zarchiwizowane elementy",
+    "switchedToActive": "Wyświetlane są aktywne elementy",
+    "searchApplied": "Zastosowano wyszukiwanie",
+    "dateFilterApplied": "Zastosowano filtr dat",
+    "capacityFilterApplied": "Zastosowano filtr pojemności",
+    "tooManyDates": "Wybierz maksymalnie dwie daty: początek i koniec zakresu",
+    "serverUpdated": "Serwer zaktualizowany pomyślnie",
+    "appUpdated": "Aplikacja zaktualizowana pomyślnie",
+    "taskUpdated": "Zadanie zaktualizowane pomyślnie",
+    "serverArchived": "Serwer zarchiwizowany pomyślnie",
+    "appArchived": "Aplikacja zarchiwizowana pomyślnie",
+    "taskArchived": "Zadanie zarchiwizowane pomyślnie"
+  },
+  "snackbar": {
+    "loadingTasks": "zadania załadowane",
+    "loadTasksFailed": "Nie udało się załadować zadań",
+    "loadServersFailed": "Nie udało się załadować serwerów",
+    "loadAppsFailed": "Nie udało się załadować aplikacji",
+    "switchedToArchived": "Przełączono na zarchiwizowane",
+    "switchedToActive": "Przełączono na aktywne",
+    "searchApplied": "Zastosowano wyszukiwanie po nazwie/ID",
+    "ownerFilterApplied": "Zastosowano filtr serwera/aplikacji",
+    "invalidDateRange": "Nieprawidłowy zakres dat",
+    "dateFilterApplied": "Zastosowano filtr daty",
+    "taskCreated": "Zadanie utworzone pomyślnie",
+    "addTaskFailed": "Nie udało się dodać zadania",
+    "serverCreated": "Serwer utworzony pomyślnie",
+    "addServerFailed": "Nie udało się dodać serwera",
+    "appCreated": "Aplikacja utworzona pomyślnie",
+    "addAppFailed": "Nie udało się dodać aplikacji",
+    "capacityFilterApplied": "Zastosowano filtr pojemności"
+  },
+  "$vuetify": {
+    "noDataText": "Brak danych",
+    "dataFooter": {
+      "itemsPerPageText": "Pozycji na stronie:",
+      "itemsPerPageAll": "Wszystkie",
+      "nextPage": "Następna strona",
+      "prevPage": "Poprzednia strona",
+      "firstPage": "Pierwsza strona",
+      "lastPage": "Ostatnia strona",
+      "pageText": "{0}-{1} z {2}"
+    },
+    "pagination": {
+      "ariaLabel": {
+        "root": "Nawigacja paginacji",
+        "next": "Następna strona",
+        "previous": "Poprzednia strona",
+        "first": "Pierwsza strona",
+        "last": "Ostatnia strona",
+        "page": "Przejdź do strony {0}",
+        "currentPage": "Bieżąca strona {0}"
+      }
+    },
+    "input": {
+      "clear": "Wyczyść {0}"
+    }
+  }
+}

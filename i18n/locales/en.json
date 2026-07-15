@@ -1,0 +1,143 @@
+{
+  "nav": {
+    "servers": "Servers",
+    "apps": "Applications",
+    "tasks": "Tasks",
+    "lightTheme": "Light theme",
+    "darkTheme": "Dark theme",
+    "language": "Language"
+  },
+  "home": {
+    "servers": "Servers",
+    "apps": "Applications",
+    "tasks": "Tasks"
+  },
+  "common": {
+    "name": "Name",
+    "description": "Description",
+    "server": "Server",
+    "application": "Application",
+    "serverId": "Server ID",
+    "applicationId": "Application ID",
+    "ipAddress": "IP address",
+    "capacity": "Capacity",
+    "created": "Created",
+    "updated": "Updated",
+    "tasks": "Tasks",
+    "applications": "Applications",
+    "delete": "Delete",
+    "update": "Update",
+    "updateTask": "UpdateTask",
+    "sendUpdate": "Save changes",
+    "add": "Add",
+    "addTask": "Add task",
+    "addServer": "Add server",
+    "addApp": "Add application",
+    "search": "Search",
+    "filter": "Filter",
+    "ByDate": "Time",
+    "from": "From",
+    "to": "To",
+    "selectServer": "Select server",
+    "selectApplication": "Select application",
+    "selectRange": "Select range",
+    "searchByNameOrId": "Search by name/ID",
+    "showArchived": "Show archived",
+    "showActive": "Show active",
+    "id": "ID",
+    "filterByServer": "Filter by serevers",
+    "filterByApp": "Filter by Application",
+    "confirmDeleteTitle": "Confirm deletion",
+    "confirmDeleteServerText": "Are you sure you want to archive this server? This action cannot be undone.",
+    "confirmDeleteAppText": "Are you sure you want to archive this application? This action cannot be undone.",
+    "confirmDeleteTaskText": "Are you sure you want to archive this task? This action cannot be undone.",
+    "cancel": "Cancel"
+  },
+  "entities": {
+    "server": "server",
+    "application": "application",
+    "task": "task"
+  },
+  "validation": {
+    "required": "This field is required",
+    "maxLength": "Maximum length is {max} characters",
+    "minLength": "Minimum length is {min} characters",
+    "positiveNumber": "Value must be greater than 0",
+    "invalidIp": "Enter a valid IP address (e.g. 192.168.0.1)",
+    "invalidDate": "Enter a valid date",
+    "serverRequiredIfNoApp": "Server is required when no application is selected"
+  },
+  "errors": {
+    "notFoundTitle": "Not found",
+    "serverNotFound": "This server does not exist or has been removed.",
+    "appNotFound": "This application does not exist or has been removed.",
+    "taskNotFound": "This task does not exist or has been removed.",
+    "backToList": "Back to list"
+  },
+  "messages": {
+    "loadFailed": "Could not load: {entity}",
+    "created": "Created: {entity}",
+    "updated": "Updated: {entity}",
+    "addFailed": "Could not add: {entity}",
+    "updateFailed": "Could not save changes",
+    "archiveFailed": "Could not archive",
+    "archived": "Archived: {entity}",
+    "switchedToArchived": "Showing archived items",
+    "switchedToActive": "Showing active items",
+    "searchApplied": "Search applied",
+    "dateFilterApplied": "Date filter applied",
+    "capacityFilterApplied": "Capacity filter applied",
+    "tooManyDates": "Select no more than two dates: the start and end of the range",
+    "serverUpdated": "Server updated successfully",
+    "appUpdated": "Application updated successfully",
+    "taskUpdated": "Task updated successfully",
+    "serverArchived": "Server archived successfully",
+    "appArchived": "Application archived successfully",
+    "taskArchived": "Task archived successfully"
+  },
+  "snackbar": {
+    "loadingTasks": "Tasks loaded successfully",
+    "loadTasksFailed": "Failed to load tasks",
+    "loadServersFailed": "Failed to load servers",
+    "loadAppsFailed": "Failed to load applications",
+    "switchedToArchived": "Switched to archived",
+    "switchedToActive": "Switched to active",
+    "searchApplied": "Search by name or ID applied",
+    "ownerFilterApplied": "Server/application filter applied",
+    "invalidDateRange": "Invalid date range",
+    "dateFilterApplied": "Date filter applied",
+    "taskCreated": "Task created successfully",
+    "addTaskFailed": "Failed to add task",
+    "serverCreated": "Server created successfully",
+    "addServerFailed": "Failed to add server",
+    "appCreated": "Application created successfully",
+    "addAppFailed": "Failed to add application",
+    "capacityFilterApplied": "Capacity filter applied"
+  },
+  "$vuetify": {
+    "noDataText": "No data available",
+    "dataFooter": {
+      "itemsPerPageText": "Items per page:",
+      "itemsPerPageAll": "All",
+      "nextPage": "Next page",
+      "prevPage": "Previous page",
+      "firstPage": "First page",
+      "lastPage": "Last page",
+      "pageText": "{0}-{1} of {2}"
+    },
+    "pagination": {
+      "ariaLabel": {
+        "root": "Pagination navigation",
+        "next": "Next page",
+        "previous": "Previous page",
+        "first": "First page",
+        "last": "Last page",
+        "page": "Go to page {0}",
+        "currentPage": "Current page {0}"
+      }
+    },
+    "input": {
+      "clear": "Clear {0}"
+    }
+  }
+}

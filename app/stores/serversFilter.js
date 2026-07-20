@@ -7,8 +7,8 @@ export const useServersFilterStore = defineStore('serversFilter', () => {
   const date = shallowRef([])
   const capacityFrom = ref(null)
   const capacityTo = ref(null)
-  const capacityFromModel = ref(0)
-  const capacityToModel = ref(0)
+  const capacityFromModel = ref(null)
+  const capacityToModel = ref(null)
 
 
   const filter = computed(() => ({

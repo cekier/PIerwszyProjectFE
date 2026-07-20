@@ -61,14 +61,14 @@
         <v-list-item>
           <v-list-item-title>{{ $t("common.created") }}</v-list-item-title>
           <v-list-item-subtitle>
-            {{ details.createdAt }}
+            {{ formatDate(details.createdAt) }}
           </v-list-item-subtitle>
         </v-list-item>
 
         <v-list-item>
           <v-list-item-title>{{ $t("common.updated") }}</v-list-item-title>
           <v-list-item-subtitle>
-            {{ details.updatedAt }}
+            {{ formatDate(details.updatedAt) }}
           </v-list-item-subtitle>
         </v-list-item>
 
@@ -133,14 +133,14 @@
               :rules="[required, maxLength(100)]"
             />
           </v-list-item>
-          <v-list-item>
-            <v-list-item-title>{{ $t("common.serverId") }}</v-list-item-title>
-            <v-text-field
-              v-model="newServerId"
-              :placeholder="details.serverId"
-              :rules="[required]"
-            />
-          </v-list-item>
+         <v-select
+  v-model="newServerId"
+  :items="servers"
+  item-title="name"
+  item-value="id"
+  :rules="[required]"
+  :label="$t('common.selectServer')"
+/>
 
           <v-list-item>
             <v-list-item-title>{{ $t("common.description") }}</v-list-item-title>
@@ -205,104 +205,329 @@
 </template>
 
 <script setup>
+
 const { t } = useI18n()
-const { required, maxLength } = useValidationRules()
+
+const {
+  required,
+  maxLength
+} = useValidationRules()
+
 
 const route = useRoute()
+
 const id = route.params.ID
+const servers = ref([])
+
+
+
+function formatDate(value) {
+
+  if (!value) {
+    return "-"
+  }
+
+  return new Intl.DateTimeFormat(
+    "pl-PL",
+    {
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit"
+    }
+  ).format(
+    new Date(value)
+  )
+
+}
+
+
 
 const {
   data: details,
   error: fetchError,
   refresh
-} = await useFetch(`http://localhost:5177/api/apps/${id}/details`)
+} = await useFetch(
+  `http://localhost:5177/api/apps/${id}/details`
+)
+
+
 
 const newName = ref("")
+
 const newDescription = ref("")
-const newServerId = ref("")
 
-const errorMsg = ref("")
-const error = ref(false)
-const timeout = ref(2000)
+const newServerId = ref(null)
 
-const successMsg = ref("")
-const success = ref(false)
+
 
 const updateForm = ref(null)
+
 const updateFormValid = ref(false)
+
 const saving = ref(false)
 
+
+
 const confirmDialog = ref(false)
+
 const archiving = ref(false)
 
-watch(details, (app) => {
-  if (!app) return
 
-  newName.value = app.name
-  newDescription.value = app.description
-  newServerId.value = app.serverId
-}, { immediate: true })
 
-async function updateApp() {
-  const { valid } = await updateForm.value.validate()
-  if (!valid) return
+const error = ref(false)
 
-  saving.value = true
+const errorMsg = ref("")
 
-  try {
+const success = ref(false)
+
+const successMsg = ref("")
+
+const timeout = ref(2000)
+
+
+
+
+watch(
+  details,
+  (app) => {
+
+    if (!app) {
+      return
+    }
+
+
+    if (!newName.value) {
+      newName.value = app.name ?? ""
+    }
+
+
+    if (!newDescription.value) {
+      newDescription.value = app.description ?? ""
+    }
+
+
+    if (!newServerId.value) {
+      newServerId.value = app.serverId ?? null
+    }
+
+  },
+  {
+    immediate:true
+  }
+)
+
+
+
+
+
+async function updateApp(){
+
+
+  newName.value =
+    newName.value.trim()
+
+
+  newDescription.value =
+    newDescription.value?.trim() ?? ""
+
+
+
+  const {
+    valid
+  } =
+    await updateForm.value.validate()
+
+
+
+  if(!valid){
+    return
+  }
+
+
+
+  saving.value=true
+
+
+
+  try{
+
+
     await $fetch(
+
       `http://localhost:5177/api/apps/${id}`,
+
       {
-        method: "PUT",
-        body: {
-          name: newName.value,
-          description: newDescription.value,
-          serverId: newServerId.value
+
+        method:"PUT",
+
+        body:{
+
+
+          name:newName.value,
+
+
+          description:
+            newDescription.value || null,
+
+
+          serverId:
+            newServerId.value
+
+
         }
+
       }
+
     )
+
+
 
     await refresh()
 
-    success.value = true
-    successMsg.value = t("messages.appUpdated")
+
+
+    success.value=true
+
+    successMsg.value =
+      t("messages.appUpdated")
+
+
+
   }
-  catch (err) {
-    console.error(err)
-    error.value = true
-    errorMsg.value = t("messages.updateFailed")
+  catch(err){
+
+
+    error.value=true
+
+
+    if(err.data?.errors){
+
+
+      errorMsg.value =
+        Object.values(
+          err.data.errors
+        )
+        .flat()
+        .join(", ")
+
+
+    }
+    else{
+
+
+      errorMsg.value =
+        t("messages.updateFailed")
+
+
+    }
+
+
   }
-  finally {
-    saving.value = false
+  finally{
+
+
+    saving.value=false
+
+
   }
+
 }
 
-async function archive() {
-  archiving.value = true
 
-  try {
+
+
+
+async function archive(){
+
+
+  archiving.value=true
+
+
+  try{
+
+
     await $fetch(
+
       `http://localhost:5177/api/apps/${id}`,
-      { method: "DELETE" }
+
+      {
+
+        method:"DELETE"
+
+      }
+
     )
 
+
+
     navigateTo({
-      path: "/Apps",
-      query: {
-        success: t("messages.appArchived")
+
+      path:"/Apps",
+
+      query:{
+
+        success:
+          t("messages.appArchived")
+
       }
+
     })
+
+
   }
-  catch (err) {
-    console.error(err)
-    error.value = true
-    errorMsg.value = t("messages.archiveFailed")
+  catch(err){
+
+
+    error.value=true
+
+
+    errorMsg.value =
+      t("messages.archiveFailed")
+
+
   }
-  finally {
-    archiving.value = false
-    confirmDialog.value = false
+  finally{
+
+
+    archiving.value=false
+
+    confirmDialog.value=false
+
+
   }
+
+
 }
+async function loadServers(){
+
+  const data = await $fetch(
+    "http://localhost:5177/api/servers/list",
+    {
+      method:"POST",
+      body:{
+        page:1,
+        itemsPerPage:1000,
+        sortBy:["name"],
+        sortDesc:[false],
+        filter:{
+          isArchived:false
+        }
+      }
+    }
+  )
+
+  servers.value = data.items
+
+}
+onMounted(async()=>{
+
+  await loadServers()
+
+})
+
+
 </script>
 
 <style lang="scss" scoped>

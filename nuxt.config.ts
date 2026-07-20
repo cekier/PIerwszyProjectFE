@@ -7,6 +7,15 @@ export default defineNuxtConfig({
     '@nuxtjs/i18n',
       '@pinia/nuxt'
   ],
+   vuetify: {
+    moduleOptions: {
+     
+    },
+    vuetifyOptions: {
+      theme: {
+        defaultTheme: 'dark'}
+      }
+    },
   i18n: {
     defaultLocale: 'pl',
     strategy: 'no_prefix',
